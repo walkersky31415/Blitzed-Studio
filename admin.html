@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#080d19">
+<meta name="robots" content="noindex,nofollow"><title>Admin Dashboard — Blitzed Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="styles.css">
+<style>
+.admin-wrap{max-width:1180px;margin:auto;padding:70px 24px 100px}.admin-top{display:flex;justify-content:space-between;align-items:center;gap:20px;margin-bottom:35px}.admin-top h1{font-size:clamp(36px,6vw,58px);letter-spacing:-.06em;margin:12px 0}.admin-panel{background:linear-gradient(145deg,rgba(20,35,57,.94),rgba(11,19,34,.97));border:1px solid var(--line);padding:26px;margin-bottom:18px}.admin-login{max-width:480px;margin:40px auto}.admin-login label,.admin-panel label{display:block;font:10px 'DM Mono',monospace;letter-spacing:.08em;color:#a9bbd2;margin:12px 0 7px}.admin-login input,.admin-panel select{width:100%;background:#0b1525;color:#f4f7ff;border:1px solid rgba(157,184,224,.22);border-radius:5px;padding:13px;font:13px Manrope,sans-serif}.admin-status{min-height:24px;color:var(--cyan);font-size:12px;line-height:1.6}.admin-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}.admin-actions button,.row-actions button{cursor:pointer}.admin-muted{font-size:12px;color:#9aabc2;line-height:1.7}.admin-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.admin-stat{padding:18px;background:#0b1525;border:1px solid var(--line)}.admin-stat strong{display:block;font-size:28px}.admin-stat span{font:10px 'DM Mono',monospace;color:#9aabc2}.admin-toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.admin-list{display:grid;gap:12px;margin-top:18px}.enquiry-card{padding:19px;background:#0b1525;border:1px solid var(--line);border-left:2px solid var(--cyan)}.enquiry-card h3{margin:0 0 6px;font-size:17px}.enquiry-meta{font:10px 'DM Mono',monospace;color:#8da2bf;line-height:1.8}.enquiry-details{white-space:pre-wrap;color:#d6e2f3;font-size:12px;line-height:1.8;margin:14px 0}.row-actions{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.row-actions select{max-width:170px}.row-actions button{background:transparent;border:1px solid var(--line);color:#d6e2f3;border-radius:4px;padding:9px 12px;font:11px Manrope,sans-serif}.hidden{display:none!important}.admin-error{color:#ff9b82}.admin-ok{color:var(--cyan)}@media(max-width:650px){.admin-wrap{padding:45px 16px 70px}.admin-panel{padding:18px}.admin-stats{grid-template-columns:1fr}.admin-top{align-items:flex-start;flex-direction:column}}
+</style>
+</head>
+<body><div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+<header class="site-header"><a class="brand" href="index.html"><span class="brand-mark">B<span>.</span></span><span>BLITZED<span class="brand-light"> STUDIO</span></span></a><nav class="nav"><a href="index.html">Back to website</a></nav></header>
+<main class="admin-wrap">
+<section id="login-panel" class="admin-panel admin-login">
+<p class="eyebrow">RESTRICTED AREA · ADMIN</p><h1>Studio <span class="gradient-text">dashboard.</span></h1>
+<p class="admin-muted">Sign in with the authorised administrator account. Access is checked against the private Appwrite admin team.</p>
+<form id="login-form"><label for="login-email">EMAIL</label><input id="login-email" type="email" autocomplete="username" value="aadvikvpai@gmail.com" required><label for="login-password">PASSWORD</label><input id="login-password" type="password" autocomplete="current-password" required minlength="8"><div class="admin-actions"><button class="button button-primary" type="submit">Sign in ↗</button><button class="text-link" type="button" id="recovery-button">Set / reset password</button></div></form>
+<form id="recovery-form" class="hidden"><label for="new-password">NEW PASSWORD</label><input id="new-password" type="password" minlength="8" autocomplete="new-password" required><label for="confirm-password">CONFIRM PASSWORD</label><input id="confirm-password" type="password" minlength="8" autocomplete="new-password" required><div class="admin-actions"><button class="button button-primary" type="submit">Save password</button></div></form>
+<p id="login-status" class="admin-status" role="status" aria-live="polite"></p>
+</section>
+<section id="dashboard" class="hidden">
+<div class="admin-top"><div><p class="eyebrow">BLITZED STUDIO · PRIVATE ADMIN</p><h1>Enquiry <span class="gradient-text">inbox.</span></h1><p id="admin-identity" class="admin-muted"></p></div><div class="admin-actions"><button id="refresh-button" class="button button-secondary" type="button">Refresh ↻</button><button id="logout-button" class="button button-primary" type="button">Sign out</button></div></div>
+<div class="admin-stats"><div class="admin-stat"><strong id="total-count">0</strong><span>TOTAL ENQUIRIES</span></div><div class="admin-stat"><strong id="new-count">0</strong><span>NEW</span></div><div class="admin-stat"><strong id="active-count">0</strong><span>IN PROGRESS</span></div></div>
+<div class="admin-panel" style="margin-top:18px"><div class="admin-toolbar"><div><p class="eyebrow">CUSTOMER REQUESTS</p><h2 style="margin:8px 0">Project enquiries</h2></div><label style="margin:0">FILTER <select id="status-filter"><option value="all">All enquiries</option><option value="new">New</option><option value="contacted">Contacted</option><option value="in_progress">In progress</option><option value="closed">Closed</option><option value="archived">Archived</option></select></label></div><p id="dashboard-status" class="admin-status" role="status" aria-live="polite"></p><div id="enquiry-list" class="admin-list"></div></div>
+</section>
+</main>
+<footer class="footer section-wrap"><a class="brand" href="index.html"><span class="brand-mark">B<span>.</span></span><span>BLITZED<span class="brand-light"> STUDIO</span></span></a><span>BUILD. PLAY. CREATE.</span><span>PRIVATE ADMIN</span></footer>
+<script type="module">
+import {Client,Account,Teams,TablesDB,Query} from 'https://cdn.jsdelivr.net/npm/appwrite@17.0.0/+esm';
+const PROJECT='6b37432e00261bbff27d',ENDPOINT='https://sgp.cloud.appwrite.io/v1',TEAM='blitzed-studio-admins',DB='blitzed-studio-db',TABLE='project_enquiries',ADMIN='aadvikvpai@gmail.com';
+const client=new Client().setEndpoint(ENDPOINT).setProject(PROJECT),account=new Account(client),teams=new Teams(client),tables=new TablesDB(client);
+const $=id=>document.getElementById(id),loginPanel=$('login-panel'),dashboard=$('dashboard'),loginStatus=$('login-status'),dashboardStatus=$('dashboard-status');
+let rows=[];
+const say=(el,msg,error=false)=>{el.textContent=msg;el.className='admin-status '+(error?'admin-error':'admin-ok')};
+function showLogin(){loginPanel.classList.remove('hidden');dashboard.classList.add('hidden')}
+function showDashboard(){loginPanel.classList.add('hidden');dashboard.classList.remove('hidden')}
+async function requireAdmin(){
+ const user=await account.get();
+ if(user.email.toLowerCase()!==ADMIN)throw new Error('This account is not authorised for the Studio dashboard.');
+ const memberships=await teams.listMemberships({teamId:TEAM});
+ if(!memberships.memberships.some(m=>m.userId===user.$id))throw new Error('Your account is not a member of the administrator team.');
+ $('admin-identity').textContent='Signed in as '+user.email;
+ showDashboard();await loadRows();
+}
+async function loadRows(){
+ say(dashboardStatus,'Loading enquiries…');
+ try{
+  const result=await tables.listRows({databaseId:DB,tableId:TABLE,queries:[Query.orderDesc('$createdAt'),Query.limit(100)]});
+  rows=result.rows||[];renderRows();say(dashboardStatus,'Loaded '+rows.length+' enquiry record(s).');
+ }catch(e){say(dashboardStatus,e.message||'Could not load enquiries.',true)}
+}
+function renderRows(){
+ $('total-count').textContent=rows.length;
+ $('new-count').textContent=rows.filter(r=>r.status==='new').length;
+ $('active-count').textContent=rows.filter(r=>['contacted','in_progress'].includes(r.status)).length;
+ const filter=$('status-filter').value;
+ const shown=rows.filter(r=>filter==='all'||r.status===filter);
+ const list=$('enquiry-list');list.replaceChildren();
+ if(!shown.length){const p=document.createElement('p');p.className='admin-muted';p.textContent='No enquiries in this view yet.';list.append(p);return}
+ for(const r of shown){
+  const card=document.createElement('article');card.className='enquiry-card';
+  const title=document.createElement('h3');title.textContent=r.name||'Unnamed enquiry';card.append(title);
+  const meta=document.createElement('div');meta.className='enquiry-meta';meta.textContent=[r.email,r.business||'No business supplied',r.projectType||'Project type not supplied',new Date(r.$createdAt).toLocaleString(), 'Status: '+(r.status||'new')].join(' · ');card.append(meta);
+  const details=document.createElement('p');details.className='enquiry-details';details.textContent=r.details||'';card.append(details);
+  const extra=document.createElement('p');extra.className='admin-muted';extra.textContent='Budget: '+(r.budget||'Not specified')+' · Timeline: '+(r.timeline||'Not specified');card.append(extra);
+  const actions=document.createElement('div');actions.className='row-actions';
+  const select=document.createElement('select');for(const [v,l] of [['new','New'],['contacted','Contacted'],['in_progress','In progress'],['closed','Closed'],['archived','Archived']]){const o=document.createElement('option');o.value=v;o.textContent=l;select.append(o)}select.value=r.status||'new';select.setAttribute('aria-label','Update enquiry status');
+  const save=document.createElement('button');save.type='button';save.textContent='Save status';save.addEventListener('click',async()=>{save.disabled=true;try{await tables.updateRow({databaseId:DB,tableId:TABLE,rowId:r.$id,data:{status:select.value}});r.status=select.value;renderRows();say(dashboardStatus,'Enquiry status updated.')}catch(e){say(dashboardStatus,e.message||'Could not update status.',true);save.disabled=false}});
+  actions.append(select,save);card.append(actions);list.append(card);
+ }
+}
+$('login-form').addEventListener('submit',async e=>{e.preventDefault();const email=$('login-email').value.trim().toLowerCase(),password=$('login-password').value;say(loginStatus,'Signing in…');try{if(email!==ADMIN)throw new Error('Use the authorised administrator email.');await account.createEmailPasswordSession({email,password});await requireAdmin()}catch(err){say(loginStatus,err.message||'Sign-in failed.',true)}});
+$('recovery-button').addEventListener('click',async()=>{say(loginStatus,'Sending a password setup link…');try{await account.createRecovery({email:ADMIN,url:location.origin+location.pathname});say(loginStatus,'If the administrator account is available, Appwrite will email a password setup link. Check your inbox and spam folder.')}catch(e){say(loginStatus,e.message||'Could not send the password setup link.',true)}});
+$('recovery-form').addEventListener('submit',async e=>{e.preventDefault();const a=$('new-password').value,b=$('confirm-password').value;if(a!==b){say(loginStatus,'The passwords do not match.',true);return}const params=new URLSearchParams(location.search),userId=params.get('userId'),secret=params.get('secret');if(!userId||!secret){say(loginStatus,'The password setup link is missing or expired. Request a new one.',true);return}try{await account.updateRecovery({userId,secret,password:a});history.replaceState({},'',location.pathname);$('recovery-form').classList.add('hidden');$('login-form').classList.remove('hidden');say(loginStatus,'Password saved. You can now sign in.')}catch(err){say(loginStatus,err.message||'Could not update password.',true)}});
+$('refresh-button').addEventListener('click',loadRows);$('status-filter').addEventListener('change',renderRows);
+$('logout-button').addEventListener('click',async()=>{try{await account.deleteSession({sessionId:'current'})}catch{}rows=[];showLogin();say(loginStatus,'You have been signed out.')});
+(async()=>{const params=new URLSearchParams(location.search);if(params.has('userId')&&params.has('secret')){$('login-form').classList.add('hidden');$('recovery-form').classList.remove('hidden');say(loginStatus,'Choose a new password for your administrator account.');return}try{await requireAdmin()}catch(e){showLogin();if(e.code!==401)say(loginStatus,e.message||'Please sign in.',true)}})();
+</script></body></html>
